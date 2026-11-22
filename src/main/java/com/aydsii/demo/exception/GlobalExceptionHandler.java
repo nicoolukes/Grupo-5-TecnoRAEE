@@ -97,6 +97,7 @@ public class GlobalExceptionHandler {
     */
     @ExceptionHandler(PersonaNotFoundException.class)
     public ResponseEntity<APIResponse<Void>> handlePersonaNotFound(PersonaNotFoundException ex) {
+        log.warn("Persona no encontrada: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(APIResponse.error(ex.getMessage()));
     }
 
@@ -106,6 +107,7 @@ public class GlobalExceptionHandler {
     */
     @ExceptionHandler(CuponNotFoundException.class)
     public ResponseEntity<APIResponse<Void>> handleCuponNotFound(CuponNotFoundException ex) {
+        log.warn("Cupon no encontrado: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(APIResponse.error(ex.getMessage()));
     }
 
@@ -115,6 +117,7 @@ public class GlobalExceptionHandler {
     */
     @ExceptionHandler(PersonaSinPermisoException.class)
     public ResponseEntity<APIResponse<Void>> handlePersonaSinPermiso(PersonaSinPermisoException ex) {
+        log.warn("Persona sin permiso: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(APIResponse.error(ex.getMessage()));
     }
 
