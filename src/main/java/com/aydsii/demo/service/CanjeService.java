@@ -14,6 +14,8 @@ import com.aydsii.demo.repository.ICanjeRepository;
 import com.aydsii.demo.repository.ICuponRepository;
 import com.aydsii.demo.repository.IPersonaRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +23,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j 
 @Service
 @RequiredArgsConstructor
 public class CanjeService implements ICanjeService {
@@ -51,6 +54,8 @@ public class CanjeService implements ICanjeService {
             throw new BusinessException("La persona no tiene puntos suficientes para realizar el canje");
         }
 
+        log.debug("La persona con id {} esta canjeando {} puntos por {} cupones con id {}", persona.getId(), puntosTotales, cantidad, cupon.getIdCupon());
+
         persona.setPuntos(persona.getPuntos() - puntosTotales);
         personaRepository.save(persona); 
 
@@ -66,7 +71,9 @@ public class CanjeService implements ICanjeService {
             inventario.setEstado(EstadoCupon.DISPONIBLE);
             cuponesCanjeados.add(inventario);
         }
+
         canjeRepository.saveAll(cuponesCanjeados);
+        log.info("Canje realizado | persona={} cupon={} cantidad={} puntosGastados={} saldo={}", persona.getId(), cupon.getIdCupon(), cantidad, puntosTotales, persona.getPuntos());
 
         return new CanjeResponse(
                 persona.getId(),
