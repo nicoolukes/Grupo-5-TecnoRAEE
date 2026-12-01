@@ -1,10 +1,14 @@
 
 package com.aydsii.demo.controller;
 
+import com.aydsii.demo.config.SwaggerExamples;
 import com.aydsii.demo.dto.APIResponse;
 import com.aydsii.demo.interfaces.IPersonaService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +37,10 @@ public class PersonaController {
                     description = "Puntos recuperados correctamente"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(
                     responseCode = "404",
-                    description = "No se encontró la persona")
+                    description = "El id de la persona no existe",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = APIResponse.class),
+                            examples = @ExampleObject(value = SwaggerExamples.ERROR_PERSONA)))
     })
     @GetMapping("/{id}/puntos")
     public ResponseEntity<APIResponse<Integer>> consultarPuntos(
